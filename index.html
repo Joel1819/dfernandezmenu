@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Completo - D' Fernandez Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset y variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #2c3e50;
+            --secondary-blue: #3498db;
+            --accent-blue: #1a5276;
+            --light-blue: #ebf5fb;
+            --white: #ffffff;
+            --black: #333333;
+            --gray: #7f8c8d;
+            --red: #e74c3c;
+            --green: #27ae60;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--black);
+            line-height: 1.6;
+            padding-top: 180px; /* ESPACIO PARA EL HEADER Y NAVEGACIÓN */
+        }
+        
+        /* Encabezado fijo */
+        .main-header {
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+            color: var(--white);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .restaurant-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .restaurant-subtitle {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            opacity: 0.9;
+        }
+        
+        /* Navegación por categorías */
+        .category-nav {
+            background-color: var(--white);
+            box-shadow: 0 2px 8px var(--shadow);
+            position: fixed;
+            top: 85px; /* Justo debajo del header */
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            overflow-x: auto;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--secondary-blue) var(--light-blue);
+        }
+        
+        /* Estilos para la scrollbar */
+        .nav-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .nav-container::-webkit-scrollbar-track {
+            background: var(--light-blue);
+            border-radius: 3px;
+        }
+        
+        .nav-container::-webkit-scrollbar-thumb {
+            background-color: var(--secondary-blue);
+            border-radius: 3px;
+        }
+        
+        .category-btn {
+            background-color: var(--light-blue);
+            border: none;
+            color: var(--primary-blue);
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border: 2px solid transparent;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+        
+        .category-btn:hover {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--secondary-blue);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Contenedor principal */
+        .main-container {
+            max-width: 1200px;
+            margin: 20px auto 40px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        /* Secciones del menú */
+        .menu-section {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+            scroll-margin-top: 180px; /* Para que al hacer scroll, la sección no quede tapada */
+        }
+        
+        .menu-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-header {
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+            padding: 18px 25px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .section-icon {
+            font-size: 1.5rem;
+        }
+        
+        /* Grid de productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+        
+        /* Tarjetas de producto */
+        .product-card {
+            display: flex;
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .product-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background-color: #f5f5f5;
+        }
+        
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .product-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+        
+        .product-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            font-weight: 800;
+            color: var(--red);
+            font-size: 1.3rem;
+            text-align: right;
+        }
+        
+        /* Tabla para bebidas */
+        .drinks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .drinks-table th {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .drinks-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .drinks-table tr:nth-child(even) {
+            background-color: var(--light-blue);
+        }
+        
+        /* Nota de impuestos */
+        .tax-note {
+            text-align: center;
+            margin: 30px auto;
+            padding: 15px;
+            background-color: var(--light-blue);
+            border-radius: 8px;
+            font-weight: bold;
+            border-left: 5px solid var(--secondary-blue);
+            max-width: 800px;
+        }
+        
+        /* Botón de regreso al inicio */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: all 0.3s ease;
+            border: none;
+            display: none;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .category-btn {
+                padding: 9px 14px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 160px; /* Menos espacio en móvil */
+            }
+            
+            .main-header {
+                padding: 10px 0;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .restaurant-name {
+                font-size: 1.8rem;
+            }
+            
+            .category-nav {
+                top: 70px; /* Ajuste para móvil */
+            }
+            
+            .nav-container {
+                padding: 10px;
+                gap: 6px;
+            }
+            
+            .category-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .menu-section {
+                scroll-margin-top: 160px; /* Ajuste para móvil */
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .product-card {
+                flex-direction: column;
+            }
+            
+            .product-image {
+                width: 100%;
+                height: 180px;
+            }
+            
+            .drinks-table {
+                font-size: 0.9rem;
+            }
+            
+            .drinks-table th,
+            .drinks-table td {
+                padding: 10px;
+            }
+            
+            .section-header {
+                padding: 15px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding-top: 150px;
+            }
+            
+            .restaurant-name {
+                font-size: 1.6rem;
+            }
+            
+            .restaurant-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+            
+            .category-btn {
+                padding: 7px 10px;
+                font-size: 0.8rem;
+            }
+            
+            .category-nav {
+                top: 65px;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .menu-section {
+                scroll-margin-top: 150px;
+            }
+            
+            .nav-container {
+                gap: 4px;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .menu-section {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary-blue);
+        }
+        
+        /* Para evitar que el contenido se tape */
+        .menu-section:target {
+            scroll-margin-top: 180px;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-section:target {
+                scroll-margin-top: 160px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .menu-section:target {
+                scroll-margin-top: 150px;
+            }
+        }
+        
+        /* Estado de carga de imágenes */
+        .image-placeholder {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Indicador de scroll para navegación */
+        .scroll-indicator {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-blue);
+            font-size: 1.2rem;
+            display: none;
+        }
+        
+        @media (max-width: 1024px) {
+            .scroll-indicator {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado principal -->
+    <header class="main-header">
+        <div class="header-container">
+            <div>
+                <h1 class="restaurant-name">D' Fernandez</h1>
+                <div class="restaurant-subtitle">RESTAURANT</div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navegación por categorías -->
+    <nav class="category-nav"><br>
+        <div class="nav-container">
+            <button class="category-btn active" data-category="entradas">ENTRADAS</button>
+            <button class="category-btn" data-category="sopas">SOPAS</button>
+            <button class="category-btn" data-category="ensaladas">ENSALADAS</button>
+            <button class="category-btn" data-category="picaderas">PICADERAS</button>
+            <button class="category-btn" data-category="pescados">PESCADOS Y MARISCOS</button>
+            <button class="category-btn" data-category="pastas">PASTAS</button>
+            <button class="category-btn" data-category="pizza">PIZZA</button>
+            <button class="category-btn" data-category="mofongos">MOFONGOS</button>
+            <button class="category-btn" data-category="sandwich">SANDWICH</button>
+            <button class="category-btn" data-category="hamburguesas">HAMBURGUESAS</button>
+            <button class="category-btn" data-category="bebidas-alcohol">BEBIDAS CON ALCOHOL</button>
+            <button class="category-btn" data-category="bebidas-sin-alcohol">BEBIDAS SIN ALCOHOL</button>
+            <button class="category-btn" data-category="carnes">CARNES</button>
+            <button class="category-btn" data-category="aves">AVES</button>
+            <button class="category-btn" data-category="parrilladas">PARRILLADAS</button>
+            <button class="category-btn" data-category="arroces">ARROCES</button>
+            <button class="category-btn" data-category="acompanamientos">ACOMPAÑAMIENTOS</button>
+            <button class="category-btn" data-category="postres">POSTRES</button>
+            <button class="category-btn" data-category="cafe">CAFÉ</button>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Contenedor principal del menú -->
+    <main class="main-container">
+        
+        <!-- Sección ENTRADAS -->
+        <section id="entradas" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">ENTRADAS</h2>
+                <i class="fas fa-appetizer section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Empanadillas" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">EMPANADILLAS DE CARNE</h3>
+                        <p class="product-description">Empanadillas rellenas de carne sazonada con especias.</p>
+                        <div class="product-price">RD$ 120.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dedos de queso" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">DEDOS DE QUESO</h3>
+                        <p class="product-description">Palitos de queso empanizados, crujientes por fuera y suaves por dentro.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Aros de cebolla" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">AROS DE CEBOLLA</h3>
+                        <p class="product-description">Aros de cebolla empanizados, dorados y crujientes.</p>
+                        <div class="product-price">RD$ 140.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección SOPAS -->
+        <section id="sopas" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">SOPAS</h2>
+                <i class="fas fa-utensils section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sopa de pollo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SOPA DE POLLO</h3>
+                        <p class="product-description">Deliciosa sopa casera con pollo, verduras y fideos.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sopa de vegetales" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SOPA DE VEGETALES</h3>
+                        <p class="product-description">Sopa nutritiva con una variedad de vegetales frescos.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sopa de pescado" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SOPA DE PESCADO</h3>
+                        <p class="product-description">Sopa tradicional con pescado fresco y mariscos.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sopa de mariscos" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SOPA DE MARISCOS</h3>
+                        <p class="product-description">Exquisita sopa con una variedad de mariscos frescos.</p>
+                        <div class="product-price">RD$ 300.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección ENSALADAS -->
+        <section id="ensaladas" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">ENSALADAS</h2>
+                <i class="fas fa-leaf section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="César con pollo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CÉSAR CON POLLO</h3>
+                        <p class="product-description">Clásica ensalada César con pollo a la parrilla.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551248429-40975aa4de74?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="César con camarones" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CÉSAR CON CAMARONES</h3>
+                        <p class="product-description">Ensalada César con camarones salteados al ajillo.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="César" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CÉSAR</h3>
+                        <p class="product-description">Ensalada César clásica con aderezo especial.</p>
+                        <div class="product-price">RD$ 250.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ensalada mixta" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ENSALADA MIXTA</h3>
+                        <p class="product-description">Mezcla de lechugas, tomate, cebolla y aderezo de la casa.</p>
+                        <div class="product-price">RD$ 160.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ensalada tropical" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ENSALADA TROPICAL</h3>
+                        <p class="product-description">Ensalada con frutas tropicales y pollo a la parrilla.</p>
+                        <div class="product-price">RD$ 220.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección PICADERAS -->
+        <section id="picaderas" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">PICADERAS</h2>
+                <i class="fas fa-concierge-bell section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bolitas de queso" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">BOLITAS DE QUESO</h3>
+                        <p class="product-description">Deliciosas bolitas de queso fritas, crujientes por fuera y suaves por dentro.</p>
+                        <div class="product-price">RD$ 120.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Croquetas" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CROQUETAS</h3>
+                        <p class="product-description">Croquetas de jamón y pollo, perfectas para compartir.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bastoncitos de merluza" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">BASTONCITOS DE MERLUZA</h3>
+                        <p class="product-description">Bastoncitos de merluza empanizados, crujientes y deliciosos.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Picadera mixta" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PICADERA MIXTA (4 PORCIONES)</h3>
+                        <p class="product-description">Variedad de picaderas para 4 personas.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Picadera mixta grande" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PICADERA MIXTA (6 PORCIONES)</h3>
+                        <p class="product-description">Variedad de picaderas para 6 personas.</p>
+                        <div class="product-price">RD$ 250.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección PESCADOS Y MARISCOS -->
+        <section id="pescados" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">PESCADOS Y MARISCOS</h2>
+                <i class="fas fa-fish section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Salmón" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SALMÓN A LA PLANCHA</h3>
+                        <p class="product-description">Salmón fresco a la plancha con guarnición de vegetales.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Merluza a la plancha" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">MERLUZA A LA PLANCHA</h3>
+                        <p class="product-description">Filete de merluza a la plancha con limón y hierbas.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Merluza a la romana" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">MERLUZA A LA ROMANA</h3>
+                        <p class="product-description">Filete de merluza empanizado, crujiente y jugoso.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Camarones al ajillo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CAMARONES AL AJILLO</h3>
+                        <p class="product-description">Camarones salteados con ajo y mantequilla.</p>
+                        <div class="product-price">RD$ 300.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Camarones a la criolla" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CAMARONES A LA CRIOLLA</h3>
+                        <p class="product-description">Camarones en salsa criolla con vegetales.</p>
+                        <div class="product-price">RD$ 350.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección PASTAS -->
+        <section id="pastas" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">PASTAS</h2>
+                <i class="fas fa-pasta section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Alfredo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ALFREDO</h3>
+                        <p class="product-description">Pasta con salsa cremosa Alfredo y queso parmesano.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Spaghetti Pomodoro" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SPAGHETTI POMODORO</h3>
+                        <p class="product-description">Spaghetti con salsa de tomate fresco y albahaca.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Spaghetti a la carbonara" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SPAGHETTI A LA CARBONARA</h3>
+                        <p class="product-description">Spaghetti con salsa carbonara, huevo y tocino.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Spaghetti a la boloñesa" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SPAGHETTI A LA BOLOÑESA</h3>
+                        <p class="product-description">Spaghetti con salsa boloñesa de carne.</p>
+                        <div class="product-price">RD$ 250.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Con camarones a la crema" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CON CAMARONES A LA CREMA</h3>
+                        <p class="product-description">Pasta con camarones en salsa cremosa.</p>
+                        <div class="product-price">RD$ 300.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección PIZZA -->
+        <section id="pizza" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">PIZZA</h2>
+                <i class="fas fa-pizza-slice section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pizza de jamón y queso" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PIZZA DE JAMÓN Y QUESO</h3>
+                        <p class="product-description">Pizza clásica con jamón y queso mozzarella.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pizza de jamón, queso y maíz" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PIZZA DE JAMÓN, QUESO Y MAÍZ</h3>
+                        <p class="product-description">Pizza con jamón, queso y granos de maíz dulce.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pizza de jamón, queso y pepperoni" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PIZZA DE JAMÓN, QUESO Y PEPPERONI</h3>
+                        <p class="product-description">Pizza con jamón, queso y rodajas de pepperoni.</p>
+                        <div class="product-price">RD$ 250.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pizza de verduras" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PIZZA DE VERDURAS</h3>
+                        <p class="product-description">Pizza vegetariana con variedad de verduras frescas.</p>
+                        <div class="product-price">RD$ 300.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pizza de piña" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PIZZA DE PIÑA</h3>
+                        <p class="product-description">Pizza con jamón y trozos de piña tropical.</p>
+                        <div class="product-price">RD$ 350.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección MOFONGOS -->
+        <section id="mofongos" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">MOFONGOS</h2>
+                <i class="fas fa-mortar-pestle section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mofongo de camarón" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">MOFONGO DE CAMARÓN</h3>
+                        <p class="product-description">Mofongo de plátano verde con camarones al ajillo.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mofongo de pollo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">MOFONGO DE POLLO</h3>
+                        <p class="product-description">Mofongo de plátano verde con pollo guisado.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mofongo de chicharrón" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">MOFONGO DE CHICHARRÓN</h3>
+                        <p class="product-description">Mofongo de plátano verde con chicharrón crujiente.</p>
+                        <div class="product-price">RD$ 250.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mofongo mixto" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">MOFONGO MIXTO</h3>
+                        <p class="product-description">Mofongo con combinación de camarones, pollo y chicharrón.</p>
+                        <div class="product-price">RD$ 300.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección SANDWICH -->
+        <section id="sandwich" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">SANDWICH</h2>
+                <i class="fas fa-hamburger section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1481070414801-51fd732d7184?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Jamón y queso" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">JAMÓN Y QUESO</h3>
+                        <p class="product-description">Sandwich clásico de jamón y queso tostado.</p>
+                        <div class="product-price">RD$ 70.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551503759-a4c6c9c5a4c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pierna" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PIERNA</h3>
+                        <p class="product-description">Sandwich de pierna de cerdo con vegetales.</p>
+                        <div class="product-price">RD$ 90.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1481070414801-51fd732d7184?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pollo y queso" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">POLLO Y QUESO</h3>
+                        <p class="product-description">Sandwich de pollo a la plancha con queso.</p>
+                        <div class="product-price">RD$ 100.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551503759-a4c6c9c5a4c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Club sandwich" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CLUB SANDWICH</h3>
+                        <p class="product-description">Sandwich triple capa con pollo, tocino y vegetales.</p>
+                        <div class="product-price">RD$ 110.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección HAMBURGUESAS -->
+        <section id="hamburguesas" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">HAMBURGUESAS</h2>
+                <i class="fas fa-hamburger section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cheeseburger" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CHEESEBURGER CLÁSICA</h3>
+                        <p class="product-description">Hamburguesa con queso, lechuga, tomate y salsa especial.</p>
+                        <div class="product-price">RD$ 130.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hamburguesa" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">HAMBURGUESA ESPECIAL</h3>
+                        <p class="product-description">Hamburguesa con doble carne, queso, tocino y vegetales.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hamburguesa pollo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">HAMBURGUESA DE POLLO</h3>
+                        <p class="product-description">Hamburguesa de pollo empanizado con vegetales frescos.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hamburguesa vegana" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">HAMBURGUESA VEGANA</h3>
+                        <p class="product-description">Hamburguesa vegetariana con ingredientes frescos.</p>
+                        <div class="product-price">RD$ 160.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección BEBIDAS CON ALCOHOL -->
+        <section id="bebidas-alcohol" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">BEBIDAS CON ALCOHOL</h2>
+                <i class="fas fa-cocktail section-icon"></i>
+            </div>
+            <div style="padding: 25px;">
+                <table class="drinks-table">
+                    <thead>
+                        <tr>
+                            <th>BEBIDA</th>
+                            <th>PRECIO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>MARGARITA (CHINOLA, FRESA, LIMÓN)</td>
+                            <td>RD$ 250.00</td>
+                        </tr>
+                        <tr>
+                            <td>DAIQUIRI FRESA (CHINOLA, LIMÓN)</td>
+                            <td>RD$ 240.00</td>
+                        </tr>
+                        <tr>
+                            <td>PIÑA COLADA CON ALCOHOL</td>
+                            <td>RD$ 230.00</td>
+                        </tr>
+                        <tr>
+                            <td>MOJITO CLÁSICO</td>
+                            <td>RD$ 220.00</td>
+                        </tr>
+                        <tr>
+                            <td>CAIPIRIÑA</td>
+                            <td>RD$ 270.00</td>
+                        </tr>
+                        <tr>
+                            <td>SHOT DE TEQUILA</td>
+                            <td>RD$ 150.00</td>
+                        </tr>
+                        <tr>
+                            <td>VODKA-CRANBERRY</td>
+                            <td>RD$ 220.00</td>
+                        </tr>
+                        <tr>
+                            <td>CUBA LIBRE</td>
+                            <td>RD$ 190.00</td>
+                        </tr>
+                        <tr>
+                            <td>COPA DE VINO</td>
+                            <td>RD$ 180.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Sección BEBIDAS SIN ALCOHOL -->
+        <section id="bebidas-sin-alcohol" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">BEBIDAS SIN ALCOHOL</h2>
+                <i class="fas fa-glass-whiskey section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Limonada" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">LIMONADA NATURAL</h3>
+                        <p class="product-description">Limonada fresca con limones naturales y hielo.</p>
+                        <div class="product-price">RD$ 80.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Jugo de naranja" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">JUGO DE NARANJA NATURAL</h3>
+                        <p class="product-description">Jugo de naranja recién exprimido.</p>
+                        <div class="product-price">RD$ 90.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Batido de frutas" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">BATIDO DE FRUTAS</h3>
+                        <p class="product-description">Batido de frutas tropicales mezcladas.</p>
+                        <div class="product-price">RD$ 100.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Piña colada sin alcohol" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PIÑA COLADA SIN ALCOHOL</h3>
+                        <p class="product-description">Deliciosa piña colada sin contenido alcohólico.</p>
+                        <div class="product-price">RD$ 120.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Refrescos" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">REFRESCOS (COCA-COLA, SPRITE, FANTA)</h3>
+                        <p class="product-description">Refrescos gaseosos de 500ml.</p>
+                        <div class="product-price">RD$ 70.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Agua mineral" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">AGUA MINERAL</h3>
+                        <p class="product-description">Agua mineral natural o con gas.</p>
+                        <div class="product-price">RD$ 60.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección CARNES -->
+        <section id="carnes" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">CARNES</h2>
+                <i class="fas fa-drumstick-bite section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Churrasco" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CHURRASCO CORRIENTE</h3>
+                        <p class="product-description">Corte premium de churrasco a la parrilla con guarnición.</p>
+                        <div class="product-price">RD$ 750.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Filete Mignon" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">FILETE MIGNON</h3>
+                        <p class="product-description">El más fino corte de res, preparado a su preferencia.</p>
+                        <div class="product-price">RD$ 840.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Filete a la pimienta" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">FILETE A LA PIMIENTA</h3>
+                        <p class="product-description">Filete de res con salsa de pimienta negra.</p>
+                        <div class="product-price">RD$ 860.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Costilla BBQ" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">COSTILLA BBQ</h3>
+                        <p class="product-description">Costillas de cerdo en salsa barbacoa a la parrilla.</p>
+                        <div class="product-price">RD$ 825.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chuleta de cerdo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CHULETA DE CERDO A LA PARRILLA</h3>
+                        <p class="product-description">Chuleta de cerdo a la parrilla con especias.</p>
+                        <div class="product-price">RD$ 825.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección AVES -->
+        <section id="aves" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">AVES</h2>
+                <i class="fas fa-drumstick-bite section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Alitas Buffalo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ALITAS BUFFALO PICANTES</h3>
+                        <p class="product-description">Alitas de pollo bañadas en salsa buffalo picante.</p>
+                        <div class="product-price">RD$ 88.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pechuga a la parrilla" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PECHUGA A LA PARRILLA</h3>
+                        <p class="product-description">Pechuga de pollo a la parrilla con hierbas.</p>
+                        <div class="product-price">RD$ 140.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pechuga a la criolla" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PECHUGA A LA CRIOLLA</h3>
+                        <p class="product-description">Pechuga de pollo en salsa criolla con vegetales.</p>
+                        <div class="product-price">RD$ 160.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pechuga a la Gordon Blue" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PECHUGA A LA GORDON BLUE</h3>
+                        <p class="product-description">Pechuga rellena de jamón y queso, empanizada.</p>
+                        <div class="product-price">RD$ 250.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pollo frito" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">POLLO FRITO</h3>
+                        <p class="product-description">Pollo frito crujiente con especias secretas.</p>
+                        <div class="product-price">RD$ 320.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección PARRILLADAS -->
+        <section id="parrilladas" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">PARRILLADAS</h2>
+                <i class="fas fa-fire section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Parrillada para 2" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PARRILLADA PARA 2 PERSONAS</h3>
+                        <p class="product-description">Mezcla de carnes a la parrilla con guarniciones para 2 personas.</p>
+                        <div class="product-price">RD$ 1200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Parrillada para 4" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PARRILLADA PARA 4 PERSONAS</h3>
+                        <p class="product-description">Gran variedad de carnes a la parrilla con todas las guarniciones.</p>
+                        <div class="product-price">RD$ 2200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Parrillada mixta" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">PARRILLADA MIXTA</h3>
+                        <p class="product-description">Combinación de carnes, pollo y cerdo a la parrilla.</p>
+                        <div class="product-price">RD$ 1800.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección ARROCES -->
+        <section id="arroces" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">ARROCES</h2>
+                <i class="fas fa-utensil-spoon section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Arroz marinera" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ARROZ MARINERA</h3>
+                        <p class="product-description">Arroz con mariscos frescos y especias.</p>
+                        <div class="product-price">RD$ 50.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Arroz con pollo" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ARROZ CON POLLO</h3>
+                        <p class="product-description">Arroz con pollo y vegetales, estilo criollo.</p>
+                        <div class="product-price">RD$ 80.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Asopao de camarones" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ASOPAO DE CAMARONES</h3>
+                        <p class="product-description">Arroz caldoso con camarones y vegetales.</p>
+                        <div class="product-price">RD$ 60.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chofan mixto" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CHOFAN MIXTO</h3>
+                        <p class="product-description">Arroz frito estilo chino con carnes y vegetales.</p>
+                        <div class="product-price">RD$ 75.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección ACOMPAÑAMIENTOS -->
+        <section id="acompanamientos" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">ACOMPAÑAMIENTOS</h2>
+                <i class="fas fa-utensil-spoon section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Frito verde" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SERVICIO DE FRITO VERDE</h3>
+                        <p class="product-description">Plátanos verdes fritos, perfectos para acompañar.</p>
+                        <div class="product-price">RD$ 130.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Papas fritas" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SERVICIO DE PAPAS FRITAS</h3>
+                        <p class="product-description">Papas fritas crujientes, porción para compartir.</p>
+                        <div class="product-price">RD$ 140.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Arroz" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">SERVICIO DE ARROZ BLANCO</h3>
+                        <p class="product-description">Arroz blanco, porción para acompañar sus platos.</p>
+                        <div class="product-price">RD$ 120.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vegetales salteados" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">VEGETALES SALTEADOS</h3>
+                        <p class="product-description">Mezcla de vegetales frescos salteados al wok.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección POSTRES -->
+        <section id="postres" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">POSTRES</h2>
+                <i class="fas fa-ice-cream section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Flan" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">FLAN DE LA CASA</h3>
+                        <p class="product-description">Delicioso flan casero con caramelo.</p>
+                        <div class="product-price">RD$ 120.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tres leches" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">TORTICA TRES LECHES</h3>
+                        <p class="product-description">Torta bañada en tres leches con merengue.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Helado" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">HELADO DE VAINILLA O CHOCOLATE</h3>
+                        <p class="product-description">Helado casero de vainilla o chocolate.</p>
+                        <div class="product-price">RD$ 100.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Brownie" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">BROWNIE CON HELADO</h3>
+                        <p class="product-description">Brownie caliente con helado de vainilla y salsa de chocolate.</p>
+                        <div class="product-price">RD$ 180.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección CAFÉ -->
+        <section id="cafe" class="menu-section">
+            <div class="section-header">
+                <h2 class="section-title">CAFÉ</h2>
+                <i class="fas fa-coffee section-icon"></i>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Café con leche" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CAFÉ CON LECHE</h3>
+                        <p class="product-description">Café recién hecho con leche caliente.</p>
+                        <div class="product-price">RD$ 100.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cappuccino" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CAPPUCCINO</h3>
+                        <p class="product-description">Café espresso con leche vaporizada y espuma.</p>
+                        <div class="product-price">RD$ 150.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Café negro" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CAFÉ NEGRO</h3>
+                        <p class="product-description">Café negro fuerte, para los verdaderos amantes del café.</p>
+                        <div class="product-price">RD$ 200.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Café americano" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">CAFÉ AMERICANO</h3>
+                        <p class="product-description">Café espresso diluido con agua caliente.</p>
+                        <div class="product-price">RD$ 120.00</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Expresso" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">ESPRESSO</h3>
+                        <p class="product-description">Café concentrado, fuerte y aromático.</p>
+                        <div class="product-price">RD$ 110.00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Nota de impuestos -->
+        <div class="tax-note">
+            <i class="fas fa-receipt"></i> IMPUESTO INCLUIDO EN TODOS LOS PRECIOS
+        </div>
+    </main>
+    
+    <!-- Botón para volver al inicio -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const menuSections = document.querySelectorAll('.menu-section');
+            const backToTopButton = document.getElementById('backToTop');
+            
+            // Inicializar: Mostrar todas las secciones
+            menuSections.forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            // Función para activar una categoría
+            function activateCategory(categoryId) {
+                // Desplazar suavemente hacia la sección, considerando el header fijo
+                const activeSection = document.getElementById(categoryId);
+                if (activeSection) {
+                    const headerHeight = 180; // Altura total del header + navegación
+                    const elementPosition = activeSection.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Actualizar botones activos
+                categoryButtons.forEach(btn => {
+                    if (btn.dataset.category === categoryId) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Asignar eventos a los botones de categoría
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const categoryId = this.dataset.category;
+                    activateCategory(categoryId);
+                });
+            });
+            
+            // Botón para volver al inicio
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Mostrar/ocultar botón de volver al inicio según el scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.style.display = 'flex';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+                
+                // Actualizar botón activo basado en la posición de scroll
+                let currentSection = '';
+                menuSections.forEach(section => {
+                    const sectionTop = section.offsetTop - 200;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                        currentSection = section.id;
+                    }
+                });
+                
+                if (currentSection) {
+                    categoryButtons.forEach(btn => {
+                        if (btn.dataset.category === currentSection) {
+                            btn.classList.add('active');
+                        } else {
+                            btn.classList.remove('active');
+                        }
+                    });
+                }
+            });
+            
+            // Inicializar imágenes de productos
+            const productImages = document.querySelectorAll('.product-image');
+            productImages.forEach(img => {
+                // Agregar efecto de carga de imágenes
+                const placeholder = document.createElement('div');
+                placeholder.className = 'image-placeholder';
+                img.parentNode.insertBefore(placeholder, img);
+                placeholder.style.display = 'none';
+                
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                    placeholder.style.display = 'none';
+                    this.style.display = 'block';
+                });
+                
+                img.addEventListener('error', function() {
+                    // Imagen de respaldo si falla la carga
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="%23f5f5f5"/><text x="300" y="320" font-family="Arial" font-size="24" text-anchor="middle" fill="%237f8c8d">Imagen no disponible</text></svg>';
+                    placeholder.style.display = 'none';
+                    this.style.display = 'block';
+                });
+                
+                // Si la imagen ya está cargada
+                if (img.complete) {
+                    img.style.opacity = '1';
+                    placeholder.style.display = 'none';
+                    img.style.display = 'block';
+                } else {
+                    img.style.opacity = '0';
+                    img.style.display = 'none';
+                    placeholder.style.display = 'block';
+                    placeholder.style.width = img.style.width || '120px';
+                    placeholder.style.height = img.style.height || '120px';
+                }
+            });
+            
+            // Hacer scroll horizontal en la navegación con la rueda del mouse
+            const navContainer = document.querySelector('.nav-container');
+            if (navContainer) {
+                navContainer.addEventListener('wheel', function(e) {
+                    if (e.deltaY !== 0) {
+                        e.preventDefault();
+                        this.scrollLeft += e.deltaY;
+                    }
+                });
+            }
+        });
+        
+        // Para dispositivos móviles
+        if ('ontouchstart' in window) {
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                card.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+        }
+    </script>
+</body>
+</html>
